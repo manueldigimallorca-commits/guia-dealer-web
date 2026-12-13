@@ -1,14 +1,14 @@
 // Generado automáticamente desde el Excel. No editar a mano.
 window.PREGUNTAS = {
-  "version": "1.1",
+  "version": "1.2",
   "actualizado": "2026-12-13",
   "titulo": "Guía DIGI Dealer",
   "subtitulo": "Preguntas y respuestas para el día a día y la auditoría",
   "changelog": [
     {
-      "version": "1.1",
+      "version": "1.2",
       "fecha": "2026-12-13",
-      "cambios": "v1.1: 9 correcciones nuevas contra la web (las otras 4 ya estaban en v1.0), 8 nuevas de facturación y 4 de gestión. Ciclo de facturación por zonas y cargo el penúltimo día hábil del mes."
+      "cambios": "v1.2: rediseño visual neutro (legibilidad, jerarquía y contraste) y aviso de versión nueva con actualización manual."
     }
   ],
   "preguntas": [

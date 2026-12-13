@@ -1,6 +1,6 @@
 /* Service worker: app offline.
-   Si publicas cambios de cÃ³digo, sube el nÃºmero de VERSION para forzar la actualizaciÃ³n. */
-const VERSION = 'guia-dealer-v1.1';
+   Si publicas cambios de cÃƒÂ³digo, sube el nÃƒÂºmero de VERSION para forzar la actualizaciÃƒÂ³n. */
+const VERSION = 'guia-dealer-v1.2';
 const SHELL = [
   './',
   'index.html',
@@ -49,7 +49,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // NavegaciÃ³n: si no hay red, sirve la app guardada.
+  // NavegaciÃƒÂ³n: si no hay red, sirve la app guardada.
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).catch(() => caches.match('index.html'))
@@ -57,7 +57,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Resto: primero cachÃ© y, si no estÃ¡, red.
+  // Resto: primero cachÃƒÂ© y, si no estÃƒÂ¡, red.
   e.respondWith(
     caches.match(req).then((guardado) => guardado || fetch(req).then((res) => {
       const copia = res.clone();

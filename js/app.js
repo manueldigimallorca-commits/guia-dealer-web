@@ -299,7 +299,7 @@
         <span class="etiqueta ${esc(p.criticidad || 'media')}">${esc(p.criticidad || 'media')}</span>
       </div>
       <h2 id="modalTitulo">${esc(p.pregunta)}</h2>
-      <div class="mini" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--tinta-3);margin-top:14px">Respuesta</div>
+      <div class="mini">Respuesta</div>
       <p class="corta">${esc(p.corta)}</p>
       ${p.detalle ? `<button class="ver-mas" data-accion="detalle">Ver detalle
         <svg class="ico" style="width:16px;height:16px"><use href="#i-chevron"/></svg></button>
@@ -756,6 +756,10 @@
       $('#btnInstalar').hidden = true;
     });
 
+    $('#btnActualizar').addEventListener('click', () => location.reload());
+    $('#btnCerrarAviso').addEventListener('click', ocultarAvisoActualizacion);
+    $('#btnBuscarActualizacion').addEventListener('click', () => comprobarActualizacion(true));
+
     $('#btnSugerencia').addEventListener('click', (e) => {
       e.preventDefault();
       const cuerpo = encodeURIComponent(
@@ -767,11 +771,75 @@
     });
   }
 
+  /* ---------- actualizaciones ---------- */
+  let regSW = null;
+  let teniaControlador = false;
+  let ultimaComprobacion = 0;
+  let avisoActualizacionVisible = false;
+
+  function mostrarAvisoActualizacion() {
+    if (avisoActualizacionVisible) return;
+    avisoActualizacionVisible = true;
+    const el = $('#avisoActualizacion');
+    if (el) el.hidden = false;
+  }
+
+  function ocultarAvisoActualizacion() {
+    avisoActualizacionVisible = false;
+    const el = $('#avisoActualizacion');
+    if (el) el.hidden = true;
+  }
+
+  async function comprobarActualizacion(manual) {
+    if (!regSW) {
+      if (manual) toast('La app no está instalada como aplicación');
+      return;
+    }
+    const ahora = Date.now();
+    if (!manual && ahora - ultimaComprobacion < 5 * 60 * 1000) return;
+    ultimaComprobacion = ahora;
+    try { await regSW.update(); } catch (e) { /* sin conexión */ }
+    if (manual) {
+      if (regSW.installing || regSW.waiting) mostrarAvisoActualizacion();
+      else toast('Ya tienes la última versión');
+    }
+  }
+
   /* ---------- PWA ---------- */
   function initPWA() {
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      teniaControlador = !!navigator.serviceWorker.controller;
+
+      navigator.serviceWorker.register('sw.js').then((reg) => {
+        regSW = reg;
+
+        reg.addEventListener('updatefound', () => {
+          const nuevo = reg.installing;
+          if (!nuevo) return;
+          nuevo.addEventListener('statechange', () => {
+            if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
+              mostrarAvisoActualizacion();
+            }
+          });
+        });
+
+        // Si al abrir la app ya hay una versión esperando, avisar.
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          mostrarAvisoActualizacion();
+        }
+      }).catch(() => {});
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (teniaControlador) mostrarAvisoActualizacion();
+      });
+
+      // Al volver a la app (móvil en segundo plano), comprobar si hay versión nueva.
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') comprobarActualizacion(false);
+      });
+      window.addEventListener('focus', () => comprobarActualizacion(false));
     }
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       promptInstalar = e;

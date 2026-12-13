@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16324f">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Guía de preguntas y respuestas para dealers DIGI.">
 <title>Guía Dealer</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -198,6 +198,10 @@
           <span>Instalar en este dispositivo</span>
           <svg class="ico"><use href="#i-chevron"/></svg>
         </button>
+        <button class="fila-btn" id="btnBuscarActualizacion">
+          <span>Buscar actualizaciones</span>
+          <svg class="ico"><use href="#i-refresh"/></svg>
+        </button>
         <button class="fila-btn" id="btnReset">
           <span>Borrar mi progreso</span>
           <svg class="ico"><use href="#i-chevron"/></svg>
@@ -208,6 +212,17 @@
       <p class="pie"><a href="#" id="btnSugerencia">¿Falta algo o está mal? Avísanos</a></p>
     </section>
   </main>
+
+  <div class="aviso-actualizacion" id="avisoActualizacion" hidden role="status" aria-live="polite">
+    <div class="aviso-texto">
+      <strong>Hay una versión nueva</strong>
+      <span>Actualiza para ver los últimos cambios.</span>
+    </div>
+    <button class="aviso-btn" id="btnActualizar">Actualizar</button>
+    <button class="icono-btn aviso-cerrar" id="btnCerrarAviso" aria-label="Cerrar aviso">
+      <svg class="ico"><use href="#i-x"/></svg>
+    </button>
+  </div>
 
   <nav class="tabbar" aria-label="Navegación principal">
     <button class="tab activa" data-vista="buscar">
