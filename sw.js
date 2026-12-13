@@ -1,0 +1,68 @@
+/* Service worker: app offline.
+   Si publicas cambios de código, sube el número de VERSION para forzar la actualización. */
+const VERSION = 'guia-dealer-v1.0';
+const SHELL = [
+  './',
+  'index.html',
+  'css/estilos.css',
+  'js/app.js',
+  'datos/preguntas.js',
+  'manifest.webmanifest',
+  'iconos/icon-192.png',
+  'iconos/icon-512.png'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(VERSION)
+      .then((c) => c.addAll(SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((claves) => Promise.all(claves.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+
+  // El contenido se pide primero a la red para que las actualizaciones lleguen.
+  if (url.pathname.endsWith('/datos/preguntas.js') || url.pathname.endsWith('/datos/preguntas.json')) {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copia = res.clone();
+          caches.open(VERSION).then((c) => c.put(req, copia));
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Navegación: si no hay red, sirve la app guardada.
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).catch(() => caches.match('index.html'))
+    );
+    return;
+  }
+
+  // Resto: primero caché y, si no está, red.
+  e.respondWith(
+    caches.match(req).then((guardado) => guardado || fetch(req).then((res) => {
+      const copia = res.clone();
+      caches.open(VERSION).then((c) => c.put(req, copia));
+      return res;
+    }))
+  );
+});
