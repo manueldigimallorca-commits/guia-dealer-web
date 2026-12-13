@@ -1,13 +1,13 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "actualizado": "2026-12-13",
   "titulo": "Guía DIGI Dealer",
   "subtitulo": "Preguntas y respuestas para el día a día y la auditoría",
   "changelog": [
     {
-      "version": "1.0",
+      "version": "1.1",
       "fecha": "2026-12-13",
-      "cambios": "Versión inicial: 48 preguntas revisadas contra la web oficial y el Detalle de tarifas. Se excluyen DIGI Campus, variable y comisión de TV."
+      "cambios": "v1.1: 9 correcciones nuevas contra la web (las otras 4 ya estaban en v1.0), 8 nuevas de facturación y 4 de gestión. Ciclo de facturación por zonas y cargo el penúltimo día hábil del mes."
     }
   ],
   "preguntas": [
@@ -75,9 +75,9 @@
       "bloque": "Contractual",
       "subbloque": "Facturación",
       "pregunta": "¿Cuál es el ciclo de facturación para un cliente de DIGI?",
-      "corta": "No hay fecha única: se consulta en Mi DIGI",
-      "detalle": "El ciclo de facturación es el periodo en el que se renueva automáticamente cada tarifa. No existe una fecha común para todos los clientes: cada cliente lo consulta en Mi DIGI, donde aparece el suyo.",
-      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-factura",
+      "corta": "Regla por zona; se confirma en Mi DIGI",
+      "detalle": "El ciclo es el periodo en el que se renueva la tarifa cada mes. Se asigna automáticamente y no se puede cambiar: los nuevos servicios van al ciclo que ya tengas. Regla por zona: 14→13 Norte/Noroeste (Galicia, Asturias); 15→14 Este/Levante (C. Valenciana, Cataluña, Baleares, Murcia); 16→15 Centro (Madrid, Castilla-La Mancha, Castilla y León) y altas estándar; 17→16 Sur/Resto (Andalucía, Extremadura, Canarias). Cada cliente lo confirma en Mi DIGI. La factura está en Mi DIGI entre el día 25 y el 29. El cargo en banco se realiza el penúltimo día hábil del mes.",
+      "fuente": "FAQ Mi factura + criterio interno",
       "fecha": "2026-12-13",
       "criticidad": "alta",
       "sinonimos": [
@@ -86,7 +86,10 @@
         "fecha",
         "cobro",
         "renovacion",
-        "midigi"
+        "midigi",
+        "zona",
+        "banco",
+        "penultimo dia habil"
       ],
       "activo": true,
       "nota": ""
@@ -170,6 +173,170 @@
         "tienda",
         "online",
         "alta"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "CON-06",
+      "bloque": "Contractual",
+      "subbloque": "Facturación",
+      "pregunta": "¿Cómo me paso a la factura electrónica?",
+      "corta": "Mi DIGI → Datos de facturación → Factura electrónica",
+      "detalle": "Entra en Mi DIGI, ve a 'Datos de facturación', elige 'Factura electrónica' y actívala. A partir de entonces recibirás la factura por email en cuanto se emita.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-factura",
+      "fecha": "2026-12-13",
+      "criticidad": "media",
+      "sinonimos": [
+        "factura electronica",
+        "email",
+        "papel",
+        "midigi",
+        "factura"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "CON-07",
+      "bloque": "Contractual",
+      "subbloque": "Facturación",
+      "pregunta": "¿Cuándo recibo mi factura y se realiza el cargo en el banco?",
+      "corta": "Factura: 25-29 · Cargo: penúltimo día hábil",
+      "detalle": "La factura está disponible en Mi DIGI entre el día 25 y el 29 de cada mes. El cargo en el banco se realiza el penúltimo día hábil del mes. Si tienes factura electrónica, recibirás un email con el importe y la fecha de cargo.",
+      "fuente": "FAQ Mi factura + criterio interno",
+      "fecha": "2026-12-13",
+      "criticidad": "alta",
+      "sinonimos": [
+        "factura",
+        "cargo",
+        "banco",
+        "25",
+        "29",
+        "penultimo dia habil",
+        "cobro"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "CON-08",
+      "bloque": "Contractual",
+      "subbloque": "Facturación",
+      "pregunta": "¿Cómo cambio mi cuenta bancaria?",
+      "corta": "Mi DIGI → Datos de facturación → Datos bancarios",
+      "detalle": "En Mi DIGI, en tu perfil, entra en 'Datos de facturación' → 'Datos bancarios'. Puede ser una cuenta nacional o del Espacio Económico Europeo. El cambio se gestiona en unas horas.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-factura",
+      "fecha": "2026-12-13",
+      "criticidad": "media",
+      "sinonimos": [
+        "cuenta",
+        "banco",
+        "iban",
+        "domiciliacion",
+        "datos bancarios"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "CON-09",
+      "bloque": "Contractual",
+      "subbloque": "Facturación",
+      "pregunta": "¿Puedo cambiar de ciclo de facturación?",
+      "corta": "No: se asigna automáticamente",
+      "detalle": "La asignación del ciclo de facturación es automática. Si ya tienes uno asignado, los nuevos servicios que contrates irán asociados a tu ciclo actual. Se consulta en Mi DIGI.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-factura",
+      "fecha": "2026-12-13",
+      "criticidad": "alta",
+      "sinonimos": [
+        "ciclo",
+        "cambiar",
+        "facturacion",
+        "automatico",
+        "midigi"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "CON-10",
+      "bloque": "Contractual",
+      "subbloque": "Facturación",
+      "pregunta": "¿Cómo puedo pagar una factura pendiente?",
+      "corta": "Mi DIGI, web, 1200 o 919 120 120",
+      "detalle": "Puedes pagar con tarjeta de crédito o débito en Mi DIGI, en la web, o llamando al 1200 (desde DIGI) o al 919 120 120 (desde otro operador).",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-factura",
+      "fecha": "2026-12-13",
+      "criticidad": "media",
+      "sinonimos": [
+        "pagar",
+        "factura",
+        "pendiente",
+        "tarjeta",
+        "1200",
+        "impago"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "CON-11",
+      "bloque": "Contractual",
+      "subbloque": "Facturación",
+      "pregunta": "¿Puedo recibir la factura en catalán, euskera o gallego?",
+      "corta": "Sí, llamando al 1200 o al 919 120 120",
+      "detalle": "Sí. Aunque la recibas en castellano, puedes solicitar el cambio para que las siguientes lleguen en catalán, euskera o gallego llamando al 1200 o al 919 120 120.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-factura",
+      "fecha": "2026-12-13",
+      "criticidad": "baja",
+      "sinonimos": [
+        "idioma",
+        "catalan",
+        "euskera",
+        "gallego",
+        "factura"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "CON-12",
+      "bloque": "Contractual",
+      "subbloque": "Facturación",
+      "pregunta": "¿Puedo domiciliar la factura en una cuenta bancaria del extranjero?",
+      "corta": "Sí, en cuentas SEPA",
+      "detalle": "Sí, en cuentas del Espacio Económico Europeo (zona SEPA). Se solicita en Mi DIGI → Datos de facturación → Datos bancarios, o llamando al 1200 / 919 120 120.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-factura",
+      "fecha": "2026-12-13",
+      "criticidad": "baja",
+      "sinonimos": [
+        "extranjero",
+        "sepa",
+        "cuenta",
+        "domiciliar",
+        "europa"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "CON-13",
+      "bloque": "Contractual",
+      "subbloque": "Facturación",
+      "pregunta": "¿Puedo poner un límite de consumo en mi línea?",
+      "corta": "Sí: 10 € por defecto, modificable",
+      "detalle": "Por defecto hay un límite de 10 € en la línea, modificable para el próximo ciclo de facturación. Se configura en Mi DIGI (Inicio o Productos) o llamando al 1200 / 919 120 120.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-factura",
+      "fecha": "2026-12-13",
+      "criticidad": "media",
+      "sinonimos": [
+        "limite",
+        "consumo",
+        "10 euros",
+        "gasto",
+        "tope",
+        "control"
       ],
       "activo": true,
       "nota": ""
@@ -361,9 +528,9 @@
       "bloque": "Gestiones",
       "subbloque": "Recogida",
       "pregunta": "¿Realizáis recogida de equipos y cómo es el proceso?",
-      "corta": "DealerCare → Gestión → Devolución de equipos",
-      "detalle": "DealerCare → Gestión → Devolución de equipos → insertar el código de devolución recibido por el cliente o, en su defecto, el DNI del titular → verificar cada dispositivo devuelto y tramitar la devolución. El cliente dispone de 30 días desde la baja.",
-      "fuente": "DealerCare / FAQ Fibra",
+      "corta": "DealerCare + 3 vías: tienda, Correos o domicilio",
+      "detalle": "El dealer acepta el equipo en tienda y lo tramita en DealerCare → Gestión → Devolución de equipos (código de devolución o DNI del titular). El cliente también puede devolverlo en cualquier punto de venta DIGI, en una oficina de Correos o solicitar recogida a domicilio con el formulario del email. Plazo: 30 días desde la baja. Si no se devuelve: 50 € por equipo (150 € en XGS-PON).",
+      "fuente": "DealerCare + FAQ Fibra",
       "fecha": "2026-12-13",
       "criticidad": "media",
       "sinonimos": [
@@ -371,7 +538,51 @@
         "devolucion",
         "equipos",
         "router",
-        "dealercare"
+        "dealercare",
+        "correos",
+        "domicilio",
+        "30 dias"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-11",
+      "bloque": "Gestiones",
+      "subbloque": "SIM",
+      "pregunta": "¿Cómo bloqueo mi SIM si la pierdo o me la roban?",
+      "corta": "Mi DIGI → Servicios, o 1200 / 919 120 120",
+      "detalle": "Puedes bloquearla en Mi DIGI, en la sección Servicios, o llamando al 1200 (desde DIGI) o al 919 120 120 (desde otro operador). Para bloquear también el IMEI, envía a atencionalcliente@digimobil.es la denuncia, el DNI del titular por ambas caras, el número y la factura de compra del terminal. Después, solicita el duplicado en un punto de venta.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados",
+      "fecha": "2026-12-13",
+      "criticidad": "alta",
+      "sinonimos": [
+        "bloqueo",
+        "robo",
+        "perdida",
+        "sim",
+        "imei",
+        "denuncia"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-12",
+      "bloque": "Gestiones",
+      "subbloque": "SIM",
+      "pregunta": "¿Cómo sé mi número de móvil?",
+      "corta": "Prepago: *130# o 1215 · Contrato: 1215",
+      "detalle": "Si es prepago, marca *130# o llama al 1215. Si es contrato, llama al 1215.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados",
+      "fecha": "2026-12-13",
+      "criticidad": "baja",
+      "sinonimos": [
+        "numero",
+        "movil",
+        "130",
+        "1215",
+        "consultar"
       ],
       "activo": true,
       "nota": ""
@@ -445,7 +656,7 @@
       "subbloque": "Fibra",
       "pregunta": "¿Podemos hacer cambios de tarifa en una fibra DIGI?",
       "corta": "Sí: desde Mi DIGI o el 1200, sin nueva instalación",
-      "detalle": "El cliente puede cambiar de tarifa de fibra desde Mi DIGI o llamando al 1200. Para las SMART 500 Mb/750 Mb/2 Gb y Fibra 300 Mb/1 Gb no hace falta nueva instalación ni cambio de equipos; el cambio queda activo en unas horas.",
+      "detalle": "El cliente puede cambiar de tarifa de fibra desde Mi DIGI o llamando al 1200. Para las SMART 500 Mb/750 Mb/2 Gb y Fibra 300 Mb/1 Gb no hace falta nueva instalación ni cambio de equipos; el cambio queda activo en unas horas. Solo se puede cambiar para el ciclo en curso y hay un máximo de 2 cambios por ciclo.",
       "fuente": "https://www.digimobil.es/autogestion/descargar-app-midigi",
       "fecha": "2026-12-13",
       "criticidad": "media",
@@ -455,7 +666,9 @@
         "fibra",
         "midigi",
         "1200",
-        "upgrade"
+        "upgrade",
+        "2 cambios",
+        "ciclo"
       ],
       "activo": true,
       "nota": ""
@@ -506,9 +719,9 @@
       "bloque": "Producto",
       "subbloque": "Storage",
       "pregunta": "¿El cliente podría ampliar el almacenamiento disponible en DIGI Storage?",
-      "corta": "Sí: 50 GB gratis + 300 GB o 1 TB",
-      "detalle": "DIGI Storage incluye 50 GB gratuitos y permite contratar ampliaciones de 300 GB o 1 TB desde Mi DIGI.",
-      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados/que-es-digi-storage",
+      "corta": "50 GB gratis · 300 GB 2 €/mes · 1 TB 4 €/mes",
+      "detalle": "DIGI Storage incluye 50 GB gratuitos. Las ampliaciones se contratan desde Mi DIGI: 300 GB por 2 €/mes y 1 TB por 4 €/mes (impuestos incluidos).",
+      "fuente": "https://www.digimobil.es/digistorage",
       "fecha": "2026-12-13",
       "criticidad": "baja",
       "sinonimos": [
@@ -516,8 +729,12 @@
         "almacenamiento",
         "nube",
         "50gb",
+        "300gb",
         "1tb",
-        "ampliar"
+        "ampliar",
+        "2 euros",
+        "4 euros",
+        "precio"
       ],
       "activo": true,
       "nota": ""
@@ -631,9 +848,9 @@
       "bloque": "Producto",
       "subbloque": "Fijo",
       "pregunta": "¿Podemos hacer cambios de tarifa en un fijo DIGI?",
-      "corta": "Sí: app, web o 1200",
-      "detalle": "Se puede cambiar desde la app, la web o llamando al 1200.",
-      "fuente": "Política interna",
+      "corta": "Sí: app, web o 1200; solo ciclo en curso",
+      "detalle": "Se puede cambiar desde la app, la web o llamando al 1200. Solo para el ciclo en curso y con un máximo de 2 cambios por ciclo.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados",
       "fecha": "2026-12-13",
       "criticidad": "baja",
       "sinonimos": [
@@ -641,7 +858,9 @@
         "tarifa",
         "fijo",
         "app",
-        "1200"
+        "1200",
+        "2 cambios",
+        "ciclo"
       ],
       "activo": true,
       "nota": ""
@@ -652,7 +871,7 @@
       "subbloque": "Fijo",
       "pregunta": "¿Cuáles serían los costes de emisión de llamadas del fijo?",
       "corta": "2 cts/min a fijo y 5 cts/min a móvil + 12 cts",
-      "detalle": "Fijo 1 €/mes: 2 céntimos/minuto a fijos nacionales y 5 céntimos/minuto a móviles nacionales; establecimiento de llamada 12 céntimos. Llamadas a números DIGI ilimitadas. La tarifa de 3 €/mes incluye llamadas nacionales e internacionales (+50 destinos) ilimitadas.",
+      "detalle": "Fijo 1 €/mes: 2 céntimos/minuto a fijos nacionales y 5 céntimos/minuto a móviles nacionales; establecimiento de llamada 12 céntimos. Llamadas a números DIGI ilimitadas. La tarifa de 3 €/mes incluye llamadas ilimitadas nacionales y 500 minutos internacionales a más de 50 países.",
       "fuente": "https://www.digimobil.es/tarifas/nacionales",
       "fecha": "2026-12-13",
       "criticidad": "media",
@@ -692,8 +911,8 @@
       "bloque": "Producto",
       "subbloque": "Móvil",
       "pregunta": "¿Cuál es el plazo para una portabilidad móvil?",
-      "corta": "48 horas",
-      "detalle": "La portabilidad móvil se tramita en 48 horas.",
+      "corta": "48 horas laborables",
+      "detalle": "La portabilidad móvil se tramita en 48 horas laborables (2 días laborables).",
       "fuente": "https://www.digimobil.es/preguntas-frecuentes/portabilidad-activacion-sim/que-es-una-portabilidad",
       "fecha": "2026-12-13",
       "criticidad": "alta",
@@ -702,7 +921,8 @@
         "plazo",
         "48",
         "movil",
-        "cambio operador"
+        "cambio operador",
+        "laborables"
       ],
       "activo": true,
       "nota": ""
@@ -732,8 +952,8 @@
       "bloque": "Producto",
       "subbloque": "Móvil",
       "pregunta": "¿Tenemos eSIM?",
-      "corta": "Sí: gratuita para números españoles",
-      "detalle": "DIGI ofrece eSIM gratuita para números españoles, disponible para dispositivos compatibles.",
+      "corta": "Sí: gratis, solo contrato y móvil compatible",
+      "detalle": "DIGI ofrece eSIM gratuita para números españoles, solo para móvil de contrato y en dispositivos compatibles. No está disponible para prepago.",
       "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados/que-es-la-esim-y-que-ventajas-tiene",
       "fecha": "2026-12-13",
       "criticidad": "alta",
@@ -741,7 +961,9 @@
         "esim",
         "sim virtual",
         "movil",
-        "gratis"
+        "gratis",
+        "contrato",
+        "compatible"
       ],
       "activo": true,
       "nota": ""
@@ -772,8 +994,8 @@
       "subbloque": "Pospago",
       "pregunta": "¿Podemos hacer cambios de tarifa en un móvil pospago DIGI?",
       "corta": "Lo hace el cliente: app, web o 1200",
-      "detalle": "El cambio de tarifa de móvil pospago lo realiza el cliente desde la app, la web o llamando al 1200.",
-      "fuente": "Política interna",
+      "detalle": "El cambio de tarifa de móvil pospago lo realiza el cliente desde la app, la web o llamando al 1200. Se puede programar para el próximo ciclo o activar de inmediato, con prorrateo de gigas, minutos y precio. Máximo 2 cambios por ciclo.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados",
       "fecha": "2026-12-13",
       "criticidad": "media",
       "sinonimos": [
@@ -781,7 +1003,9 @@
         "tarifa",
         "pospago",
         "contrato",
-        "1200"
+        "1200",
+        "2 cambios",
+        "ciclo"
       ],
       "activo": true,
       "nota": ""
@@ -945,6 +1169,47 @@
         "android tv",
         "apps",
         "tv"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "PRO-29",
+      "bloque": "Producto",
+      "subbloque": "Móvil",
+      "pregunta": "¿Cómo configuro internet (APN) en el móvil?",
+      "corta": "APN: internet.digimobil.es",
+      "detalle": "Desde Mi DIGI: Soporte → Configuración APN, eliges el móvil y el sistema operativo y recibes un SMS. Manual: Ajustes → Conexiones o Redes móviles → APN → añadir 'internet.digimobil.es' con datos e itinerancia activados. Si no llega el SMS, marca *148#.",
+      "fuente": "https://www.digimobil.es/configurar-internet",
+      "fecha": "2026-12-13",
+      "criticidad": "media",
+      "sinonimos": [
+        "apn",
+        "internet",
+        "configurar",
+        "datos",
+        "148",
+        "movil"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "PRO-30",
+      "bloque": "Producto",
+      "subbloque": "Móvil",
+      "pregunta": "¿Qué necesito para disfrutar del 5G?",
+      "corta": "Cobertura 5G + móvil compatible + 5G activado",
+      "detalle": "El 5G es automático y gratuito para todos los clientes de móvil, tanto contrato como prepago. Solo necesitas estar en una zona con cobertura 5G, un móvil compatible y tener la opción 5G activada en los ajustes. No hay que solicitar nada.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados",
+      "fecha": "2026-12-13",
+      "criticidad": "media",
+      "sinonimos": [
+        "5g",
+        "cobertura",
+        "compatible",
+        "velocidad",
+        "red"
       ],
       "activo": true,
       "nota": ""

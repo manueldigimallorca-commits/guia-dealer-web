@@ -7,7 +7,7 @@
   const TODAS = Array.isArray(DB.preguntas) ? DB.preguntas : [];
   const ACTIVAS = TODAS.filter(p => p && p.activo !== false && p.corta && p.detalle);
   const BLOQUES = ['Comercial', 'Contractual', 'Gestiones', 'Producto', 'Roaming'];
-  const CHIPS = ['baja', 'wifi 7', 'roaming', 'penalización', 'duplicado', 'precio', 'router', 'permanencia'];
+  const CHIPS = ['baja', 'facturación', 'wifi 7', 'roaming', 'penalización', 'duplicado', 'precio', 'router', '5G', 'APN'];
   const CLAVE_PROGRESO = 'guia_dealer_progreso';
   const CLAVE_RACHA = 'guia_dealer_racha';
   const CLAVE_RETO = 'guia_dealer_reto';
