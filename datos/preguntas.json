@@ -1,13 +1,13 @@
 {
-  "version": "1.2",
-  "actualizado": "2026-12-13",
-  "titulo": "Guía DIGI Dealer",
+  "version": "1.3",
+  "actualizado": "2026-12-14",
+  "titulo": "Formación Dealer",
   "subtitulo": "Preguntas y respuestas para el día a día y la auditoría",
   "changelog": [
     {
-      "version": "1.2",
-      "fecha": "2026-12-13",
-      "cambios": "v1.2: rediseño visual neutro (legibilidad, jerarquía y contraste) y aviso de versión nueva con actualización manual."
+      "version": "1.3",
+      "fecha": "2026-12-14",
+      "cambios": "v1.3: cambio de nombre visible a 'Formación Dealer' en la app, la pestaña del navegador y el acceso directo instalado."
     }
   ],
   "preguntas": [

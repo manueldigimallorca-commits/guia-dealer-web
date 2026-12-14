@@ -1,4 +1,4 @@
-﻿# Guia DIGI Dealer - web
+﻿# FormaciÃ³n Dealer - web
 
 Este repositorio solo contiene la app publicada. El codigo fuente, el Excel y las herramientas viven en el repositorio privado.
 
