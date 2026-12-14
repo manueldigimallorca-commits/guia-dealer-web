@@ -30,6 +30,7 @@
   <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h6"/></symbol>
 </svg>
 
 <div id="app">
@@ -129,6 +130,105 @@
           <button class="btn btn-primario btn-ancho" id="aprenderRepetirFallos">Repetir las falladas</button>
           <button class="btn btn-suave btn-ancho" id="aprenderVolver">Volver</button>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ GUÍA ============ -->
+    <section class="vista" id="vista-guia">
+      <div id="guiaInicio">
+        <h2 class="vista-titulo">Guía</h2>
+        <p class="vista-sub">Procesos de venta y posventa, paso a paso.</p>
+
+        <div class="guia-cards">
+          <button class="guia-card guia-card-venta" id="btnGuiaVenta">
+            <span class="guia-card-ico"><svg class="ico"><use href="#i-route"/></svg></span>
+            <span class="guia-card-txt">
+              <strong>Modo venta</strong>
+              <small id="guiaVentaSub">6 pasos para cerrar una venta bien explicada</small>
+            </span>
+            <svg class="ico flecha"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="guia-card" id="btnGuiaPosventa">
+            <span class="guia-card-ico"><svg class="ico"><use href="#i-book"/></svg></span>
+            <span class="guia-card-txt">
+              <strong>Posventa</strong>
+              <small id="guiaPosSub">12 fichas: portabilidad, instalación, cambios, TV…</small>
+            </span>
+            <svg class="ico flecha"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+
+        <h2 class="seccion-titulo guia-seccion">Consulta rápida</h2>
+        <div class="guia-accesos">
+          <button class="guia-acceso" id="btnNoPrometer">
+            <svg class="ico"><use href="#i-cross"/></svg>
+            <span>Lo que no debes prometer</span>
+            <svg class="ico flecha"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="guia-acceso" id="btnArgumentos">
+            <svg class="ico"><use href="#i-star"/></svg>
+            <span>Argumentos de venta</span>
+            <svg class="ico flecha"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+
+        <p class="guia-progreso" id="guiaProgreso"></p>
+        <button class="btn btn-suave btn-ancho guia-reiniciar" id="btnGuiaReiniciar" hidden>Reiniciar Modo venta</button>
+      </div>
+
+      <div id="guiaVenta" hidden>
+        <div class="mazo-cab guia-venta-cab">
+          <button class="icono-btn" id="guiaVentaSalir" aria-label="Salir de Modo venta">
+            <svg class="ico"><use href="#i-x"/></svg>
+          </button>
+          <div class="barra barra-pasos"><i id="guiaVentaBarra"></i></div>
+          <span class="contador" id="guiaVentaContador">1/6</span>
+        </div>
+        <div id="guiaVentaContenido"></div>
+        <div class="guia-venta-dock">
+          <div class="guia-venta-pie">
+            <button class="btn btn-suave" id="guiaVentaAnterior">Anterior</button>
+            <button class="btn btn-primario" id="guiaVentaSiguiente">Siguiente</button>
+          </div>
+          <button class="guia-noprometer" id="guiaVentaNoPrometer">
+            <svg class="ico"><use href="#i-cross"/></svg> No prometer
+          </button>
+        </div>
+      </div>
+
+      <div id="guiaVentaFin" hidden>
+        <div class="fin">
+          <div class="guia-fin-ico"><svg class="ico"><use href="#i-check"/></svg></div>
+          <h2>Venta cerrada</h2>
+          <p class="vista-sub" id="guiaVentaFinTexto"></p>
+          <div id="guiaVentaFinResumen" class="guia-resumen"></div>
+          <button class="btn btn-primario btn-ancho" id="guiaVentaReiniciar">Nueva venta</button>
+          <button class="btn btn-suave btn-ancho" id="guiaVentaVolver">Volver a la guía</button>
+        </div>
+      </div>
+
+      <div id="guiaPosventa" hidden>
+        <div class="guia-pos-cab">
+          <button class="icono-btn" id="guiaPosSalir" aria-label="Salir de Posventa">
+            <svg class="ico"><use href="#i-x"/></svg>
+          </button>
+          <div class="buscador guia-buscador">
+            <svg class="ico lupa"><use href="#i-search"/></svg>
+            <input id="guiaPosQ" type="search" placeholder="Buscar en posventa…" autocomplete="off"
+                   autocapitalize="off" spellcheck="false" aria-label="Buscar en posventa">
+            <button class="icono-btn limpiar" id="guiaPosLimpiar" aria-label="Borrar búsqueda" hidden>
+              <svg class="ico"><use href="#i-x"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="guiaPosLista" class="guia-pos-lista"></div>
+      </div>
+
+      <div id="guiaPosDetalle" hidden>
+        <button class="guia-volver" id="guiaPosVolver">
+          <svg class="ico"><use href="#i-chevron"/></svg> Volver a posventa
+        </button>
+        <div id="guiaPosDetalleContenido"></div>
       </div>
     </section>
 
@@ -232,6 +332,9 @@
     <button class="tab" data-vista="aprender">
       <svg class="ico"><use href="#i-book"/></svg><span>Aprender</span>
     </button>
+    <button class="tab" data-vista="guia">
+      <svg class="ico"><use href="#i-route"/></svg><span>Guía</span>
+    </button>
     <button class="tab" data-vista="examen">
       <svg class="ico"><use href="#i-target"/></svg><span>Examen</span>
     </button>
@@ -254,6 +357,7 @@
 </div>
 
 <script src="datos/preguntas.js"></script>
+<script src="datos/guia.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

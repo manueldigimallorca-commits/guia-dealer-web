@@ -12,6 +12,11 @@
   const CLAVE_RACHA = 'guia_dealer_racha';
   const CLAVE_RETO = 'guia_dealer_reto';
   const CLAVE_KIOSCO = 'guia_dealer_kiosco';
+  const GUIA = window.GUIA || { modoVenta: { pasos: [], noPrometer: [], argumentos: [] }, posventa: { secciones: [], checklistFinal: [] } };
+  const PASOS_GUIA = (GUIA.modoVenta && Array.isArray(GUIA.modoVenta.pasos)) ? GUIA.modoVenta.pasos : [];
+  const SECCIONES_GUIA = (GUIA.posventa && Array.isArray(GUIA.posventa.secciones)) ? GUIA.posventa.secciones : [];
+  const CLAVE_GUIA_VENTA = 'formacion_dealer_guia_venta';
+  const CLAVE_GUIA_POS = 'formacion_dealer_guia_posventa';
 
   const $ = (sel, raiz = document) => raiz.querySelector(sel);
   const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
@@ -89,6 +94,14 @@
   /* ---------- estado ---------- */
   let progreso = LS.leer(CLAVE_PROGRESO, {});
   let racha = LS.leer(CLAVE_RACHA, { ultima: '', dias: 0 });
+  let guiaVenta = LS.leer(CLAVE_GUIA_VENTA, { paso: 0, checks: {} });
+  if (!guiaVenta || typeof guiaVenta !== 'object') guiaVenta = { paso: 0, checks: {} };
+  if (!guiaVenta.checks || typeof guiaVenta.checks !== 'object') guiaVenta.checks = {};
+  if (typeof guiaVenta.paso !== 'number') guiaVenta.paso = 0;
+  let guiaPos = LS.leer(CLAVE_GUIA_POS, { checks: {}, vistas: {} });
+  if (!guiaPos || typeof guiaPos !== 'object') guiaPos = { checks: {}, vistas: {} };
+  if (!guiaPos.checks || typeof guiaPos.checks !== 'object') guiaPos.checks = {};
+  if (!guiaPos.vistas || typeof guiaPos.vistas !== 'object') guiaPos.vistas = {};
   let filtroBloque = null;
   let aplazarBusqueda = null;
   let promptInstalar = null;
@@ -178,6 +191,7 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (vista === 'yo') pintarYo();
     if (vista === 'aprender') pintarBloquesAprender();
+    if (vista === 'guia') mostrarGuiaInicio();
   }
 
   /* ---------- home ---------- */
@@ -219,18 +233,32 @@
   }
 
   /* ---------- resultados ---------- */
-  function pintarResultados(lista, info, conQuitar) {
+  function pintarResultados(lista, info, conQuitar, guiaRes) {
     const cont = $('#resultados');
     cont.hidden = false;
     $('#home').hidden = true;
+    const guia = guiaRes || [];
 
-    if (!lista.length) {
+    if (!lista.length && !guia.length) {
       cont.innerHTML = `<div class="vacio">
         <strong>No encuentro nada con eso</strong>
         Prueba con otra palabra: “baja”, “router”, “roaming”…
       </div>`;
       return;
     }
+
+    const guiaHtml = guia.length
+      ? `<div class="resultados-info resultados-info-guia">Guía · ${guia.length} resultado(s)</div>` +
+        guia.map(g => `
+          <button class="resultado resultado-guia" data-guia="${esc(g.id)}" data-guia-tipo="${esc(g.tipo)}">
+            <div class="resultado-top">
+              <span class="etiqueta etiqueta-guia">Guía</span>
+              <span class="etiqueta">${g.tipo === 'venta' ? 'Modo venta' : 'Posventa'}</span>
+            </div>
+            <div class="resultado-pregunta">${esc(g.titulo)}</div>
+            <div class="resultado-corta">${esc(g.resumen)}</div>
+          </button>`).join('')
+      : '';
 
     cont.innerHTML = (conQuitar
       ? `<div class="resultados-info">${esc(info)} <button class="chip" data-quitar>Ver todo</button></div>`
@@ -244,7 +272,7 @@
           </div>
           <div class="resultado-pregunta">${esc(p.pregunta)}</div>
           <div class="resultado-corta">${esc(p.corta)}</div>
-        </button>`).join('');
+        </button>`).join('') + guiaHtml;
   }
 
   function limpiarBusqueda() {
@@ -269,7 +297,11 @@
       return;
     }
     const res = buscar(texto);
-    pintarResultados(res, `${res.length} resultado(s) para “${texto}”`, false);
+    const guiaRes = buscarGuia(texto);
+    const info = res.length
+      ? `${res.length} resultado(s) para “${texto}”`
+      : `Sin resultados en preguntas para “${texto}”`;
+    pintarResultados(res, info, false, guiaRes);
   }
 
   function verBloque(b) {
@@ -279,6 +311,283 @@
     const lista = ACTIVAS.filter(p => p.bloque === b);
     pintarResultados(lista, `${b} · ${lista.length} preguntas`, true);
     $$('#chips .chip').forEach(c => c.classList.remove('activo'));
+  }
+
+  /* ---------- Guía ---------- */
+  function pasoCompletado(paso, i) {
+    if (guiaVenta.paso > i) return true;
+    if (!paso.checklist || !paso.checklist.length) return false;
+    return paso.checklist.every((_, k) => !!guiaVenta.checks[paso.id + '-' + k]);
+  }
+
+  function pintarGuiaInicio() {
+    const total = PASOS_GUIA.length;
+    const hechos = PASOS_GUIA.filter((p, i) => pasoCompletado(p, i)).length;
+    const enCurso = guiaVenta.paso > 0 || Object.keys(guiaVenta.checks).length > 0;
+    const subV = $('#guiaVentaSub');
+    if (subV) {
+      subV.textContent = enCurso
+        ? `En curso: paso ${Math.min(guiaVenta.paso + 1, total)} de ${total} · ${hechos}/${total} completados`
+        : `${total} pasos para cerrar una venta bien explicada`;
+    }
+    const vistas = Object.keys(guiaPos.vistas).length;
+    const subP = $('#guiaPosSub');
+    if (subP) {
+      subP.textContent = vistas
+        ? `${vistas}/${SECCIONES_GUIA.length} fichas vistas`
+        : `${SECCIONES_GUIA.length} fichas: portabilidad, instalación, cambios, TV…`;
+    }
+    const prog = $('#guiaProgreso');
+    if (prog) prog.textContent = `Modo venta: ${hechos}/${total} pasos completados · Posventa: ${vistas}/${SECCIONES_GUIA.length} fichas vistas`;
+    const rein = $('#btnGuiaReiniciar');
+    if (rein) rein.hidden = !enCurso;
+  }
+
+  function mostrarGuiaInicio() {
+    const ini = $('#guiaInicio');
+    if (!ini) return;
+    ini.hidden = false;
+    $('#guiaVenta').hidden = true;
+    $('#guiaVentaFin').hidden = true;
+    $('#guiaPosventa').hidden = true;
+    $('#guiaPosDetalle').hidden = true;
+    pintarGuiaInicio();
+  }
+
+  function abrirGuiaVenta(id) {
+    if (!PASOS_GUIA.length) { toast('La guía no está cargada'); return; }
+    $('#guiaInicio').hidden = true;
+    $('#guiaVentaFin').hidden = true;
+    $('#guiaPosventa').hidden = true;
+    $('#guiaPosDetalle').hidden = true;
+    $('#guiaVenta').hidden = false;
+    if (id) {
+      const idx = PASOS_GUIA.findIndex(p => p.id === id);
+      if (idx >= 0) {
+        guiaVenta.paso = idx;
+        LS.guardar(CLAVE_GUIA_VENTA, guiaVenta);
+      }
+    }
+    if (guiaVenta.paso >= PASOS_GUIA.length) {
+      mostrarGuiaVentaFin();
+      return;
+    }
+    pintarGuiaVenta();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function pintarGuiaVenta() {
+    const total = PASOS_GUIA.length;
+    const i = Math.max(0, Math.min(guiaVenta.paso, total - 1));
+    const paso = PASOS_GUIA[i];
+    $('#guiaVentaBarra').style.width = (i / total * 100) + '%';
+    $('#guiaVentaContador').textContent = (i + 1) + '/' + total;
+
+    const bloque = (titulo, items, tipo) => (items && items.length)
+      ? `<div class="guia-bloque guia-bloque-${tipo}">
+          <div class="guia-bloque-titulo">${esc(titulo)}</div>
+          <ul class="guia-lista">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>`
+      : '';
+
+    const partes = [];
+    if (paso.objetivo) partes.push(`<p class="guia-objetivo">${esc(paso.objetivo)}</p>`);
+    partes.push(bloque('Pregunta', paso.preguntar, 'pregunta'));
+    partes.push(bloque('Comprueba', paso.comprobar, 'comprueba'));
+    partes.push(bloque('Informa', paso.informar, 'informa'));
+    if (paso.nota) partes.push(`<div class="guia-nota">${esc(paso.nota)}</div>`);
+    if (paso.checklist && paso.checklist.length) {
+      partes.push(`<div class="guia-bloque guia-bloque-check">
+        <div class="guia-bloque-titulo">Checklist</div>
+        <div class="guia-checks">${paso.checklist.map((item, k) => {
+          const key = paso.id + '-' + k;
+          const checked = guiaVenta.checks[key] ? 'checked' : '';
+          return `<label class="guia-check">
+            <input type="checkbox" data-guia-venta-check="${esc(key)}" ${checked}>
+            <span>${esc(item)}</span>
+          </label>`;
+        }).join('')}</div>
+      </div>`);
+    }
+
+    $('#guiaVentaContenido').innerHTML = `
+      <div class="guia-paso">
+        <div class="guia-paso-cab">
+          <span class="guia-paso-num">Paso ${i + 1}</span>
+          <h2 class="guia-paso-titulo">${esc(paso.titulo)}</h2>
+        </div>
+        ${partes.join('')}
+      </div>`;
+
+    $('#guiaVentaAnterior').disabled = i === 0;
+    $('#guiaVentaSiguiente').textContent = i === total - 1 ? 'Terminar' : 'Siguiente';
+  }
+
+  function siguienteGuiaVenta() {
+    if (guiaVenta.paso >= PASOS_GUIA.length - 1) {
+      guiaVenta.paso = PASOS_GUIA.length;
+      LS.guardar(CLAVE_GUIA_VENTA, guiaVenta);
+      mostrarGuiaVentaFin();
+      return;
+    }
+    guiaVenta.paso++;
+    LS.guardar(CLAVE_GUIA_VENTA, guiaVenta);
+    pintarGuiaVenta();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function anteriorGuiaVenta() {
+    if (guiaVenta.paso <= 0) return;
+    guiaVenta.paso--;
+    LS.guardar(CLAVE_GUIA_VENTA, guiaVenta);
+    pintarGuiaVenta();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function mostrarGuiaVentaFin() {
+    $('#guiaVenta').hidden = true;
+    $('#guiaVentaFin').hidden = false;
+    $('#guiaVentaFinTexto').textContent = PASOS_GUIA.length
+      ? `Has completado los ${PASOS_GUIA.length} pasos. Repasa con el cliente lo que quede pendiente.`
+      : '';
+    $('#guiaVentaFinResumen').innerHTML = PASOS_GUIA.map((p, i) => {
+      const total = (p.checklist || []).length;
+      const hechos = (p.checklist || []).filter((_, k) => guiaVenta.checks[p.id + '-' + k]).length;
+      const ok = total > 0 && hechos === total;
+      const estado = total ? `${hechos}/${total}` : '—';
+      return `<div class="guia-resumen-item${ok ? ' ok' : ''}">
+        <strong>${i + 1}. ${esc(p.titulo)}</strong><span>${estado}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function reiniciarGuiaVenta() {
+    guiaVenta = { paso: 0, checks: {} };
+    LS.guardar(CLAVE_GUIA_VENTA, guiaVenta);
+    pintarGuiaInicio();
+  }
+
+  function grabarGuiaReset() {
+    guiaVenta = { paso: 0, checks: {} };
+    guiaPos = { checks: {}, vistas: {} };
+    LS.guardar(CLAVE_GUIA_VENTA, guiaVenta);
+    LS.guardar(CLAVE_GUIA_POS, guiaPos);
+    pintarGuiaInicio();
+  }
+
+  function abrirGuiaPosventa() {
+    if (!SECCIONES_GUIA.length) { toast('La guía no está cargada'); return; }
+    $('#guiaInicio').hidden = true;
+    $('#guiaVenta').hidden = true;
+    $('#guiaVentaFin').hidden = true;
+    $('#guiaPosDetalle').hidden = true;
+    $('#guiaPosventa').hidden = false;
+    $('#guiaPosQ').value = '';
+    $('#guiaPosLimpiar').hidden = true;
+    pintarGuiaPosLista();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function pintarGuiaPosLista() {
+    const cont = $('#guiaPosLista');
+    if (!cont) return;
+    const texto = $('#guiaPosQ') ? $('#guiaPosQ').value.trim() : '';
+    const terms = norm(texto).split(' ').filter(Boolean);
+    const lista = SECCIONES_GUIA.filter(s => {
+      if (!terms.length) return true;
+      const base = norm([s.titulo, s.resumen, ...(s.items || []), ...(s.checklist || [])].join(' '));
+      const palabras = base.split(' ');
+      return terms.every(t => base.includes(t) || (t.length >= 4 && palabras.some(w => w.length >= 3 && edit1(w, t))));
+    });
+    if (!lista.length) {
+      cont.innerHTML = `<div class="vacio"><strong>No encuentro esa ficha</strong>Prueba con otra palabra: “portabilidad”, “TV”, “factura”…</div>`;
+      return;
+    }
+    cont.innerHTML = lista.map(s => {
+      const total = (s.checklist || []).length;
+      const hechos = (s.checklist || []).filter((_, k) => guiaPos.checks[s.id + '-' + k]).length;
+      const visto = !!guiaPos.vistas[s.id];
+      const num = s.id.replace(/^PV-?/, '') || s.orden;
+      const prog = total ? `${hechos}/${total}${visto ? ' · visto' : ''}` : (visto ? 'visto' : '');
+      return `<button class="guia-pos-card" data-guia-pos="${esc(s.id)}">
+        <span class="guia-pos-num">${esc(num)}</span>
+        <span class="guia-pos-txt">
+          <strong>${esc(s.titulo)}</strong>
+          <small>${esc(s.resumen || '')}</small>
+          ${prog ? `<span class="guia-pos-prog">${esc(prog)}</span>` : ''}
+        </span>
+        <svg class="ico flecha"><use href="#i-chevron"/></svg>
+      </button>`;
+    }).join('');
+  }
+
+  function abrirGuiaPosSeccion(id) {
+    const s = SECCIONES_GUIA.find(x => x.id === id);
+    if (!s) return;
+    guiaPos.vistas[s.id] = true;
+    LS.guardar(CLAVE_GUIA_POS, guiaPos);
+    $('#guiaPosventa').hidden = true;
+    $('#guiaPosDetalle').hidden = false;
+    const checks = (s.checklist || []).length ? `<div class="guia-bloque guia-bloque-check">
+        <div class="guia-bloque-titulo">Checklist</div>
+        <div class="guia-checks">${s.checklist.map((item, k) => {
+          const key = s.id + '-' + k;
+          const checked = guiaPos.checks[key] ? 'checked' : '';
+          return `<label class="guia-check">
+            <input type="checkbox" data-guia-pos-check="${esc(key)}" ${checked}>
+            <span>${esc(item)}</span>
+          </label>`;
+        }).join('')}</div>
+      </div>` : '';
+    $('#guiaPosDetalleContenido').innerHTML = `
+      <div class="guia-pos-detalle guia-paso">
+        <div class="guia-paso-cab">
+          <span class="guia-paso-num">${esc(s.id)}</span>
+          <h2 class="guia-paso-titulo">${esc(s.titulo)}</h2>
+        </div>
+        ${s.resumen ? `<p class="guia-objetivo">${esc(s.resumen)}</p>` : ''}
+        <div class="guia-bloque guia-bloque-clave">
+          <div class="guia-bloque-titulo">Puntos clave</div>
+          <ul class="guia-lista">${(s.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        ${checks}
+      </div>`;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function abrirListaGuia(titulo, items) {
+    if (!items || !items.length) { toast('No hay contenido'); return; }
+    $('#modalContenido').innerHTML = `
+      <h2 id="modalTitulo">${esc(titulo)}</h2>
+      <ul class="guia-lista guia-lista-modal">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <button class="btn btn-primario btn-ancho" data-accion="cerrar">Cerrar</button>`;
+    $('#modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#modal .modal-caja').scrollTop = 0;
+  }
+
+  function buscarGuia(texto) {
+    const terms = norm(texto).split(' ').filter(Boolean);
+    if (!terms.length) return [];
+    const out = [];
+    const punt = (base, t) => {
+      if (base.includes(t)) return 1;
+      if (t.length >= 4 && base.split(' ').some(w => w.length >= 3 && edit1(w, t))) return 0.5;
+      return 0;
+    };
+    PASOS_GUIA.forEach(p => {
+      const base = norm([p.titulo, p.objetivo, ...(p.preguntar || []), ...(p.comprobar || []), ...(p.informar || []), p.nota, ...(p.checklist || [])].join(' '));
+      let score = 0, ok = true;
+      for (const t of terms) { const s = punt(base, t); if (!s) { ok = false; break; } score += s; }
+      if (ok) out.push({ tipo: 'venta', id: p.id, titulo: p.titulo, resumen: p.objetivo || 'Paso del Modo venta', score: score + 1 });
+    });
+    SECCIONES_GUIA.forEach(s => {
+      const base = norm([s.titulo, s.resumen, ...(s.items || []), ...(s.checklist || [])].join(' '));
+      let score = 0, ok = true;
+      for (const t of terms) { const sc = punt(base, t); if (!sc) { ok = false; break; } score += sc; }
+      if (ok) out.push({ tipo: 'posventa', id: s.id, titulo: s.titulo, resumen: s.resumen || 'Ficha de posventa', score });
+    });
+    return out.sort((a, b) => b.score - a.score).slice(0, 5);
   }
 
   /* ---------- ficha ---------- */
@@ -679,6 +988,15 @@
 
     $('#resultados').addEventListener('click', (e) => {
       if (e.target.closest('[data-quitar]')) { limpiarBusqueda(); return; }
+      const g = e.target.closest('[data-guia]');
+      if (g) {
+        const tipo = g.dataset.guiaTipo;
+        const id = g.dataset.guia;
+        ir('guia');
+        if (tipo === 'venta') abrirGuiaVenta(id);
+        else { abrirGuiaPosventa(); abrirGuiaPosSeccion(id); }
+        return;
+      }
       const card = e.target.closest('.resultado');
       if (!card) return;
       const p = ACTIVAS.find(x => x.id === card.dataset.id);
@@ -730,6 +1048,7 @@
       LS.guardar(CLAVE_PROGRESO, progreso);
       LS.guardar(CLAVE_RACHA, racha);
       LS.guardar(CLAVE_RETO, {});
+      grabarGuiaReset();
       pintarYo();
       pintarHome();
       toast('Progreso borrado');
@@ -759,6 +1078,59 @@
     $('#btnActualizar').addEventListener('click', () => location.reload());
     $('#btnCerrarAviso').addEventListener('click', ocultarAvisoActualizacion);
     $('#btnBuscarActualizacion').addEventListener('click', () => comprobarActualizacion(true));
+
+    // Guía
+    $('#btnGuiaVenta').addEventListener('click', () => abrirGuiaVenta());
+    $('#btnGuiaPosventa').addEventListener('click', abrirGuiaPosventa);
+    $('#btnNoPrometer').addEventListener('click', () => abrirListaGuia('Lo que no debes prometer', GUIA.modoVenta.noPrometer));
+    $('#btnArgumentos').addEventListener('click', () => abrirListaGuia('Argumentos de venta', GUIA.modoVenta.argumentos));
+    $('#btnGuiaReiniciar').addEventListener('click', () => {
+      if (!confirm('¿Reiniciar el Modo venta? Se borrarán las casillas marcadas.')) return;
+      reiniciarGuiaVenta();
+      toast('Modo venta reiniciado');
+    });
+    $('#guiaVentaSalir').addEventListener('click', mostrarGuiaInicio);
+    $('#guiaVentaAnterior').addEventListener('click', anteriorGuiaVenta);
+    $('#guiaVentaSiguiente').addEventListener('click', siguienteGuiaVenta);
+    $('#guiaVentaNoPrometer').addEventListener('click', () => abrirListaGuia('Lo que no debes prometer', GUIA.modoVenta.noPrometer));
+    $('#guiaVentaReiniciar').addEventListener('click', () => { reiniciarGuiaVenta(); abrirGuiaVenta(); });
+    $('#guiaVentaVolver').addEventListener('click', mostrarGuiaInicio);
+    $('#guiaVentaContenido').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-guia-venta-check]');
+      if (!cb) return;
+      const key = cb.dataset.guiaVentaCheck;
+      if (cb.checked) guiaVenta.checks[key] = true; else delete guiaVenta.checks[key];
+      LS.guardar(CLAVE_GUIA_VENTA, guiaVenta);
+      pintarGuiaInicio();
+    });
+    $('#guiaPosSalir').addEventListener('click', mostrarGuiaInicio);
+    $('#guiaPosVolver').addEventListener('click', () => {
+      $('#guiaPosDetalle').hidden = true;
+      $('#guiaPosventa').hidden = false;
+      pintarGuiaPosLista();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+    $('#guiaPosLista').addEventListener('click', (e) => {
+      const c = e.target.closest('[data-guia-pos]');
+      if (c) abrirGuiaPosSeccion(c.dataset.guiaPos);
+    });
+    $('#guiaPosQ').addEventListener('input', () => {
+      $('#guiaPosLimpiar').hidden = !$('#guiaPosQ').value.trim();
+      pintarGuiaPosLista();
+    });
+    $('#guiaPosLimpiar').addEventListener('click', () => {
+      $('#guiaPosQ').value = '';
+      $('#guiaPosLimpiar').hidden = true;
+      pintarGuiaPosLista();
+      $('#guiaPosQ').focus();
+    });
+    $('#guiaPosDetalleContenido').addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-guia-pos-check]');
+      if (!cb) return;
+      const key = cb.dataset.guiaPosCheck;
+      if (cb.checked) guiaPos.checks[key] = true; else delete guiaPos.checks[key];
+      LS.guardar(CLAVE_GUIA_POS, guiaPos);
+    });
 
     $('#btnSugerencia').addEventListener('click', (e) => {
       e.preventDefault();
@@ -877,6 +1249,7 @@
     pintarHome();
     pintarBloquesAprender();
     pintarYo();
+    pintarGuiaInicio();
     initVoz();
     initModal();
     initEventos();

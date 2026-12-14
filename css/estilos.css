@@ -145,6 +145,9 @@ main {
   flex: 1;
   padding: 14px 16px calc(88px + env(safe-area-inset-bottom));
   overflow-x: hidden;
+  /* clip (no hidden) para que las cabeceras sticky de Guía y Posventa
+     se peguen a la ventana y no a un main convertido en contenedor de scroll. */
+  overflow-x: clip;
 }
 
 /* El cambio de pestaña es instantáneo: es una herramienta, no una landing. */
@@ -470,12 +473,20 @@ main {
 
 .vacio {
   text-align: center;
-  padding: 36px 16px;
+  padding: 34px 18px;
   color: var(--tinta-2);
   font-size: 14.5px;
   line-height: 1.5;
+  text-wrap: pretty;
 }
-.vacio strong { display: block; color: var(--tinta); margin-bottom: 6px; font-size: 16px; }
+.vacio strong {
+  display: block;
+  color: var(--tinta);
+  margin-bottom: 4px;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
 
 .resultados-info {
   display: flex;
@@ -787,6 +798,8 @@ main {
 .pie a { font-weight: 600; }
 
 /* ---------- Tabbar ---------- */
+/* Cinco pestañas: en 320 px el margen lateral baja a 4 px y la etiqueta
+   escala con el ancho para que "Aprender", "Guía" y "Examen" respiren. */
 .tabbar {
   position: fixed;
   left: 0;
@@ -794,14 +807,15 @@ main {
   bottom: 0;
   z-index: 30;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2px;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
   background: var(--tarjeta);
   border-top: 1px solid var(--linea);
 }
 
 .tab {
+  min-width: 0;
   border: 0;
   background: transparent;
   color: var(--tinta-2);
@@ -811,24 +825,30 @@ main {
   justify-content: center;
   gap: 3px;
   min-height: 54px;
-  padding: 6px 4px;
+  padding: 6px 2px;
   border-radius: var(--radio-sm);
-  font-size: 12px;
+  font-size: clamp(12px, 3.2vw, 13px);
   font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color .12s ease, color .12s ease;
 }
 .tab .ico { width: 22px; height: 22px; }
-.tab.activa { color: var(--acento); background: var(--acento-suave); }
+.tab.activa { color: var(--acento); background: var(--acento-suave); font-weight: 700; }
 
 @media (min-width: 520px) {
   .tabbar {
     max-width: 760px;
     margin: 0 auto;
+    padding-left: 8px;
+    padding-right: 8px;
     border-left: 1px solid var(--linea);
     border-right: 1px solid var(--linea);
     border-radius: 16px 16px 0 0;
   }
+  .tab { font-size: 13px; padding: 6px 6px; }
 }
 
 /* ---------- Aviso de actualización ---------- */
@@ -1055,6 +1075,523 @@ main {
   .opcion:hover { border-color: var(--linea-fuerte); }
 }
 
+/* ---------- Guía ---------- */
+/* Portada = índice de manual: una ruta (Modo venta, bloque en tinta), una hoja
+   de consulta (Posventa) y dos accesos en una sola superficie con filetes. */
+.guia-cards { display: grid; gap: 10px; }
+.guia-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  text-align: left;
+  border: 1px solid var(--linea);
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  padding: 15px 13px 15px 14px;
+  cursor: pointer;
+  transition: border-color .12s ease, background-color .12s ease;
+}
+.guia-card:active { background: #f7f9fb; }
+.guia-card-venta { background: var(--acento); color: #fff; border-color: var(--acento); }
+.guia-card-venta:active { background: #122a42; }
+.guia-card-venta:focus-visible { outline-color: #7fb2e5; }
+.guia-card-ico {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radio-sm);
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+.guia-card-venta .guia-card-ico { background: rgba(255, 255, 255, .14); color: #fff; }
+.guia-card-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.guia-card-txt strong { font-size: 17.5px; font-weight: 700; letter-spacing: -.015em; line-height: 1.25; }
+.guia-card-txt small { font-size: 13px; color: var(--tinta-2); line-height: 1.4; }
+.guia-card-venta small { color: #c7d5e5; }
+.guia-card .flecha { color: var(--tinta-3); width: 18px; height: 18px; }
+.guia-card-venta .flecha { color: #c7d5e5; }
+
+.guia-seccion { margin-top: 22px; }
+.guia-accesos {
+  display: block;
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+.guia-acceso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 12px 12px 15px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tinta);
+  cursor: pointer;
+  line-height: 1.3;
+  transition: background-color .12s ease;
+}
+.guia-acceso + .guia-acceso { border-top: 1px solid var(--linea); }
+.guia-acceso:active { background: #f7f9fb; }
+.guia-acceso:focus-visible { outline-offset: -3px; }
+.guia-acceso > .ico:first-child { width: 19px; height: 19px; flex: none; }
+#btnNoPrometer > .ico:first-child { color: var(--mal); }
+#btnArgumentos > .ico:first-child { color: var(--aviso); }
+.guia-acceso span { flex: 1; min-width: 0; }
+.guia-acceso .flecha { width: 18px; height: 18px; color: var(--tinta-3); flex: none; }
+
+/* Estado del recorrido: banda con regla azul, cifras tabulares. */
+.guia-progreso {
+  margin: 14px 0 0;
+  padding: 10px 12px 10px 13px;
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--acento-2);
+  border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+  font-size: 13px;
+  color: var(--tinta-2);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.guia-progreso:empty { display: none; }
+.guia-reiniciar {
+  margin-top: 10px;
+  background: transparent;
+  border: 1px solid var(--linea-fuerte);
+  color: var(--tinta-2);
+  font-weight: 600;
+}
+.guia-reiniciar:active { background: #e9edf2; }
+
+/* Barra de pasos: 6 tramos, un tramo por paso del Modo venta. */
+.guia-venta-cab { margin-bottom: 12px; }
+.barra-pasos {
+  position: relative;
+  height: 8px;
+  border-radius: 3px;
+  background: #dbe2ea;
+  overflow: hidden;
+}
+.barra-pasos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg,
+    transparent 0, transparent calc(16.6667% - 3px),
+    var(--fondo) calc(16.6667% - 3px), var(--fondo) 16.6667%);
+}
+.barra-pasos i { border-radius: 2px; background: var(--acento-2); }
+
+/* Hoja del paso: sin mayúsculas ni tracking; cada bloque lleva una regla de
+   color que indica su papel en la conversación con el cliente. */
+.guia-paso {
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-lg);
+  padding: 17px 16px 16px;
+}
+.guia-paso-cab { margin-bottom: 6px; }
+.guia-paso-num {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--acento-2);
+  margin-bottom: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.guia-paso-titulo {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  color: var(--tinta);
+  text-wrap: pretty;
+}
+.guia-objetivo { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--tinta-2); text-wrap: pretty; }
+
+.guia-bloque {
+  margin-top: 16px;
+  padding-left: 12px;
+  border-left: 3px solid var(--linea-fuerte);
+}
+.guia-bloque-titulo {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.3;
+  color: var(--tinta);
+  margin-bottom: 4px;
+}
+.guia-bloque-pregunta { border-left-color: var(--acento-2); }
+.guia-bloque-pregunta .guia-bloque-titulo { color: #1f5c99; }
+.guia-bloque-comprueba { border-left-color: #b47c17; }
+.guia-bloque-comprueba .guia-bloque-titulo { color: var(--aviso); }
+.guia-bloque-informa { border-left-color: var(--ok); }
+.guia-bloque-informa .guia-bloque-titulo { color: var(--ok); }
+.guia-bloque-clave { border-left-color: var(--acento); }
+.guia-bloque-clave .guia-bloque-titulo { color: var(--acento); }
+
+.guia-lista {
+  margin: 0;
+  padding-left: 17px;
+  display: grid;
+  gap: 7px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tinta);
+  text-wrap: pretty;
+}
+.guia-lista li { padding-left: 1px; }
+.guia-lista li::marker { color: var(--acento-2); }
+.guia-lista-modal { margin: 12px 0 18px; font-size: 15px; gap: 10px; }
+
+/* La nota es un aviso, no un bloque más: conserva el ámbar del resto de la app. */
+.guia-nota {
+  margin-top: 16px;
+  padding: 11px 13px;
+  border-left: 4px solid var(--aviso);
+  background: var(--aviso-suave);
+  border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tinta);
+  text-wrap: pretty;
+}
+
+/* Checklist: fila completa clicable, casilla de 26 px y estado hecho en verde. */
+.guia-bloque-check {
+  margin-top: 18px;
+  padding: 14px 0 0;
+  border-left: 0;
+  border-top: 1px solid var(--linea);
+}
+.guia-bloque-check .guia-bloque-titulo { margin-bottom: 2px; }
+.guia-checks { display: grid; gap: 2px; margin: 2px -8px 0; }
+.guia-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.42;
+  color: var(--tinta);
+  transition: background-color .12s ease;
+}
+.guia-check + .guia-check { box-shadow: 0 -1px 0 var(--linea); }
+.guia-check:active { background: #f4f6f9; }
+.guia-check input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin: -1px 0 0;
+  flex: none;
+  display: grid;
+  place-content: center;
+  border: 2px solid var(--tinta-3);
+  border-radius: 7px;
+  background: var(--tarjeta);
+  cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.guia-check input::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: #fff;
+  clip-path: polygon(14% 46%, 0 62%, 42% 100%, 100% 18%, 84% 4%, 41% 66%);
+  transform: scale(0);
+  transition: transform .12s ease;
+}
+.guia-check input:checked { background: var(--ok); border-color: var(--ok); }
+.guia-check input:checked::before { transform: scale(1); }
+.guia-check:has(input:checked) { background: var(--ok-suave); }
+.guia-check input:checked + span {
+  color: var(--tinta-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* Pie del paso: fijo sobre la tabbar para no perder Anterior/Siguiente
+   ni "No prometer" en los pasos largos. El contenido reserva su altura. */
+#guiaVenta { padding-bottom: 114px; }
+.guia-venta-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(67px + env(safe-area-inset-bottom));
+  z-index: 25;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "ant sig" "nop nop";
+  gap: 8px;
+  padding: 9px 16px 10px;
+  background: var(--fondo);
+  border-top: 1px solid var(--linea);
+}
+.guia-venta-pie { display: contents; }
+#guiaVentaAnterior { grid-area: ant; }
+#guiaVentaSiguiente { grid-area: sig; }
+.guia-venta-dock .btn { min-height: var(--toque); padding-left: 12px; padding-right: 12px; }
+/* Anterior deshabilitado: se sigue leyendo, pero no invita a pulsar. */
+.guia-venta-dock .btn:disabled {
+  opacity: 1;
+  background: transparent;
+  color: var(--tinta-3);
+  box-shadow: inset 0 0 0 1px var(--linea-fuerte);
+  cursor: default;
+}
+.guia-noprometer {
+  grid-area: nop;
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #b98079;
+  background: var(--tarjeta);
+  color: var(--mal);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.guia-noprometer .ico { width: 18px; height: 18px; }
+.guia-noprometer:active { background: var(--mal-suave); }
+
+.guia-fin-ico {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ok-suave);
+  color: var(--ok);
+}
+.guia-fin-ico .ico { width: 34px; height: 34px; }
+.guia-fin .vista-sub { margin-left: auto; margin-right: auto; }
+/* Resumen final: una sola superficie con filetes, como el índice de posventa. */
+.guia-resumen {
+  display: block;
+  margin: 16px 0 6px;
+  text-align: left;
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+.guia-resumen-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.guia-resumen-item + .guia-resumen-item { border-top: 1px solid var(--linea); }
+.guia-resumen-item strong { font-weight: 600; color: var(--tinta); }
+.guia-resumen-item span {
+  color: var(--tinta-3);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.guia-resumen-item.ok { background: var(--ok-suave); box-shadow: inset 3px 0 0 var(--ok); }
+.guia-resumen-item.ok span { color: var(--ok); }
+
+/* Posventa: buscador y "Volver" quedan fijos bajo la topbar; la lista de 12
+   fichas es una sola superficie con filetes y numeración de índice. */
+#vista-guia { --guia-top: 65px; }
+.guia-pos-cab {
+  position: sticky;
+  top: var(--guia-top);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 10px;
+  padding: 8px 0 10px;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+}
+.guia-buscador { flex: 1; min-width: 0; }
+.guia-buscador input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 16px;
+  padding: 10px 0;
+  color: var(--tinta);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.guia-buscador input::placeholder { color: var(--tinta-3); opacity: 1; }
+.guia-buscador input::-webkit-search-cancel-button,
+.guia-buscador input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+
+.guia-pos-lista {
+  display: block;
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+.guia-pos-lista .vacio { padding: 30px 20px; }
+.guia-pos-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 13px 12px 13px 14px;
+  cursor: pointer;
+  transition: background-color .12s ease;
+}
+.guia-pos-card + .guia-pos-card { border-top: 1px solid var(--linea); }
+.guia-pos-card:active { background: #f7f9fb; }
+.guia-pos-card:focus-visible { outline-offset: -3px; }
+.guia-pos-num {
+  flex: none;
+  width: 24px;
+  padding-top: 1px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--acento-2);
+  font-variant-numeric: tabular-nums;
+}
+.guia-pos-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.guia-pos-txt strong { font-size: 16px; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; color: var(--tinta); }
+.guia-pos-txt small { font-size: 13px; color: var(--tinta-2); line-height: 1.4; }
+.guia-pos-prog { font-size: 12.5px; color: var(--tinta-3); font-weight: 600; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.guia-pos-card .flecha { width: 18px; height: 18px; color: var(--tinta-3); align-self: center; }
+
+.guia-volver {
+  position: sticky;
+  top: var(--guia-top);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-bottom: 1px solid var(--linea);
+  border-radius: 0;
+  background: var(--fondo);
+  color: var(--acento);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 8px 8px 2px;
+  margin: -8px 0 10px;
+  cursor: pointer;
+}
+.guia-volver .ico { width: 18px; height: 18px; transform: rotate(180deg); color: var(--acento-2); }
+.guia-volver:active { color: var(--acento-2); }
+.guia-pos-detalle .guia-paso-cab { margin-bottom: 4px; }
+
+/* Resultados de Guía en el buscador principal: etiqueta azul de origen y
+   borde discontinuo, sin el ámbar de aviso (Guía no es una alerta). */
+.resultados-info-guia {
+  margin-top: 8px;
+  padding: 12px 2px 2px;
+  border-top: 1px dashed #7d93aa;
+  color: var(--tinta-2);
+  font-weight: 700;
+  font-size: 13px;
+}
+.resultado-guia { border: 1.5px dashed #7d93aa; background: #fbfcfd; }
+.resultado-guia:active { background: #eff3f7; }
+.etiqueta.etiqueta-guia {
+  background: var(--acento-suave);
+  color: var(--acento);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+.resultado-guia .etiqueta-guia + .etiqueta:not(.alta):not(.media):not(.baja) {
+  border-left: 0;
+  padding-left: 0;
+}
+
+/* Tablet / mostrador: portada en dos columnas y accesos en una fila. */
+@media (min-width: 600px) {
+  #guiaVenta { padding-bottom: 62px; }
+  .guia-venta-dock {
+    grid-template-columns: auto 1fr 1fr;
+    grid-template-areas: "nop ant sig";
+    align-items: center;
+  }
+  .guia-noprometer { width: auto; padding-left: 16px; padding-right: 16px; }
+}
+
+@media (min-width: 720px) {
+  .guia-cards { grid-template-columns: 1fr 1fr; }
+  .guia-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 128px;
+    padding: 16px;
+  }
+  .guia-card-txt { flex: 1 1 auto; justify-content: flex-end; }
+  .guia-card .flecha { display: none; }
+  .guia-accesos { display: grid; grid-template-columns: 1fr 1fr; }
+  .guia-acceso + .guia-acceso { border-top: 0; border-left: 1px solid var(--linea); }
+  /* En tablet la hoja respira, pero la línea de lectura no pasa de ~68 caracteres. */
+  .guia-paso { padding: 20px 22px 18px; }
+  .guia-paso-titulo, .guia-objetivo, .guia-bloque, .guia-nota { max-width: 600px; }
+}
+
+@media (hover: hover) {
+  .guia-card:hover { border-color: var(--linea-fuerte); }
+  .guia-card-venta:hover { background: #1b3b5c; border-color: var(--acento); }
+  .guia-acceso:hover, .guia-pos-card:hover { background: #f7f9fb; }
+  .guia-noprometer:hover { border-color: var(--mal); }
+  .guia-check:hover { background: #f7f9fb; }
+  .guia-check input:hover { border-color: var(--acento); }
+  .guia-check input:checked:hover { border-color: var(--ok); }
+  .resultado-guia:hover { border-color: var(--acento-2); background: #f6f9fc; }
+  .guia-volver:hover { color: var(--acento-2); }
+  .guia-reiniciar:hover { background: #e9edf2; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto !important; }
 }

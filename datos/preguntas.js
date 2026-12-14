@@ -1,14 +1,14 @@
 // Generado automáticamente desde el Excel. No editar a mano.
 window.PREGUNTAS = {
-  "version": "1.3",
+  "version": "1.4",
   "actualizado": "2026-12-14",
   "titulo": "Formación Dealer",
   "subtitulo": "Preguntas y respuestas para el día a día y la auditoría",
   "changelog": [
     {
-      "version": "1.3",
+      "version": "1.4",
       "fecha": "2026-12-14",
-      "cambios": "v1.3: cambio de nombre visible a 'Formación Dealer' en la app, la pestaña del navegador y el acceso directo instalado."
+      "cambios": "v1.4: nueva pestaña Guía (Modo venta y Posventa), 19 preguntas nuevas (portabilidad, instalación, Mi DIGI, TV, roaming, reclamaciones) y PDFs generados desde los datos."
     }
   ],
   "preguntas": [
@@ -584,6 +584,187 @@ window.PREGUNTAS = {
         "130",
         "1215",
         "consultar"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-13",
+      "bloque": "Gestiones",
+      "subbloque": "SIM",
+      "pregunta": "¿Cómo se entrega la SIM en el canal dealer?",
+      "corta": "En el punto de venta; la entrega el dealer",
+      "detalle": "En el canal dealer la SIM se entrega en el punto de venta: la entrega el dealer o comercial al cliente y la activa con él. La mensajería solo aplica a pedidos de web o 1200.",
+      "fuente": "FAQ + política interna",
+      "fecha": "2026-12-14",
+      "criticidad": "alta",
+      "sinonimos": [
+        "sim",
+        "entrega",
+        "dealer",
+        "punto de venta",
+        "mensajeria"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-14",
+      "bloque": "Gestiones",
+      "subbloque": "Portabilidad",
+      "pregunta": "¿Qué hay que revisar antes de tramitar una portabilidad?",
+      "corta": "Datos del titular e ICC/SIM",
+      "detalle": "Los datos del titular deben coincidir con los del operador actual y el ICC/SIM (19 dígitos) debe ser correcto. Un error en cualquiera de los dos es el motivo más habitual de rechazo.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/portabilidad-activacion-sim",
+      "fecha": "2026-12-14",
+      "criticidad": "alta",
+      "sinonimos": [
+        "portabilidad",
+        "datos",
+        "titular",
+        "icc",
+        "sim",
+        "rechazo"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-15",
+      "bloque": "Gestiones",
+      "subbloque": "Portabilidad",
+      "pregunta": "¿Qué hago si se rechaza una portabilidad?",
+      "corta": "Revisar datos del titular e ICC",
+      "detalle": "Comprueba con una factura del operador anterior que los datos del titular coinciden y que el ICC/SIM es correcto. DIGI contactará para continuar; si hace falta, llama al 919 120 120.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/portabilidad-activacion-sim",
+      "fecha": "2026-12-14",
+      "criticidad": "alta",
+      "sinonimos": [
+        "rechazo",
+        "portabilidad",
+        "titular",
+        "icc",
+        "919"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-16",
+      "bloque": "Gestiones",
+      "subbloque": "Portabilidad",
+      "pregunta": "¿Hay que darse de baja en el operador antiguo al hacer una portabilidad?",
+      "corta": "No: DIGI lo gestiona",
+      "detalle": "No hay que hacer nada con el operador antiguo: DIGI se encarga de la gestión para que el cliente conserve el número.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/portabilidad-activacion-sim",
+      "fecha": "2026-12-14",
+      "criticidad": "alta",
+      "sinonimos": [
+        "baja",
+        "operador antiguo",
+        "portabilidad",
+        "numero"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-17",
+      "bloque": "Gestiones",
+      "subbloque": "Portabilidad",
+      "pregunta": "¿Cuándo empieza la portabilidad si también contrato fibra?",
+      "corta": "Después de instalar la fibra",
+      "detalle": "Si se contrata fibra y portabilidad móvil, la portabilidad móvil empieza una vez instalada la fibra. En fijo, la portabilidad se realiza tras la instalación: en SMART, unas 48 horas después.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/portabilidad-activacion-sim",
+      "fecha": "2026-12-14",
+      "criticidad": "media",
+      "sinonimos": [
+        "portabilidad",
+        "fibra",
+        "instalacion",
+        "fijo",
+        "movil"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-18",
+      "bloque": "Gestiones",
+      "subbloque": "Suspensión",
+      "pregunta": "¿Cuánto dura la suspensión temporal de fibra?",
+      "corta": "30-90 días; una vez al año",
+      "detalle": "Mínimo 30 días y máximo 90, una vez al año y con al menos 6 meses entre suspensiones. Requisitos: 3 meses desde la instalación, sin facturas pendientes y sin baja ni cambio de titular programados. La factura de fibra y servicios asociados es de 0 €. Se solicita en Mi DIGI o en el 1200.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/fibra",
+      "fecha": "2026-12-14",
+      "criticidad": "media",
+      "sinonimos": [
+        "suspension",
+        "temporal",
+        "fibra",
+        "vacaciones",
+        "30 dias",
+        "90 dias"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-19",
+      "bloque": "Gestiones",
+      "subbloque": "General",
+      "pregunta": "¿Se puede cambiar de titular en el punto de venta?",
+      "corta": "Sí: contrato por 1200 o tienda; prepago en tienda",
+      "detalle": "Cambio de titular: contrato por el 1200 o en el punto de venta; prepago en el punto de venta. Siempre con el titular presente y su documentación física y original.",
+      "fuente": "FAQ + política interna",
+      "fecha": "2026-12-14",
+      "criticidad": "media",
+      "sinonimos": [
+        "cambio de titular",
+        "titular",
+        "punto de venta",
+        "tienda",
+        "1200"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-20",
+      "bloque": "Gestiones",
+      "subbloque": "General",
+      "pregunta": "¿Cómo puedo reclamar?",
+      "corta": "1200/919 (7-24 h), email o correo postal",
+      "detalle": "Por teléfono: 1200 (gratis desde DIGI) o 919 120 120, de 7:00 a 24:00; por email a atencionalcliente@digimobil.es; o por correo postal a C/ Francisca Delgado 11, planta 1ª, 28108 Alcobendas (Madrid).",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados",
+      "fecha": "2026-12-14",
+      "criticidad": "media",
+      "sinonimos": [
+        "reclamacion",
+        "queja",
+        "1200",
+        "email",
+        "correo postal"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "GES-21",
+      "bloque": "Gestiones",
+      "subbloque": "Portabilidad",
+      "pregunta": "¿Cuánto tarda la portabilidad de la línea fija?",
+      "corta": "48 horas laborables",
+      "detalle": "La portabilidad de la línea fija se tramita en 48 horas laborables. En Fibra SMART, primero se instala la fibra y después se hace la portabilidad del fijo; en el resto de fibras, tras la instalación. Te avisan por SMS del día.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/portabilidad-activacion-sim",
+      "fecha": "2026-12-14",
+      "criticidad": "media",
+      "sinonimos": [
+        "portabilidad",
+        "fija",
+        "fijo",
+        "48 horas",
+        "laborables"
       ],
       "activo": true,
       "nota": ""
@@ -1216,6 +1397,153 @@ window.PREGUNTAS = {
       "nota": ""
     },
     {
+      "id": "PRO-31",
+      "bloque": "Producto",
+      "subbloque": "TV",
+      "pregunta": "¿Cuántos dispositivos pueden ver DIGI TV a la vez?",
+      "corta": "5 registrados, 4 simultáneos, 1 con datos móviles",
+      "detalle": "Se pueden registrar hasta 5 dispositivos y ver en 4 simultáneamente. Solo 1 puede estar conectado por datos móviles; el resto, por la fibra DIGI.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/digi-tv",
+      "fecha": "2026-12-14",
+      "criticidad": "media",
+      "sinonimos": [
+        "tv",
+        "dispositivos",
+        "pantallas",
+        "simultaneo",
+        "multidispositivo"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "PRO-32",
+      "bloque": "Producto",
+      "subbloque": "TV",
+      "pregunta": "¿Qué necesito para ver DIGI TV?",
+      "corta": "Fibra + app compatible o decodificador",
+      "detalle": "DIGI TV requiere ser cliente de Fibra. Se puede ver con la app en televisores Samsung, LG y Android compatibles, Fire TV, Chromecast, móvil o tablet; o con el decodificador 4K (1,50 €/mes). Netflix no está disponible.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/digi-tv",
+      "fecha": "2026-12-14",
+      "criticidad": "media",
+      "sinonimos": [
+        "tv",
+        "app",
+        "decodificador",
+        "samsung",
+        "lg",
+        "fire tv",
+        "chromecast",
+        "netflix"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "PRO-33",
+      "bloque": "Producto",
+      "subbloque": "General",
+      "pregunta": "¿Qué es Mi DIGI y qué puedo hacer?",
+      "corta": "La app/web de autogestión del cliente",
+      "detalle": "Mi DIGI permite consultar productos y consumos, contratar o cambiar tarifas, unificar contratos, consultar y pagar facturas, cambiar datos de pago, activar o desactivar servicios (buzón de voz, aviso de llamadas, llamada en espera), bloquear la SIM, traspasar saldo en prepago, descargar facturas y activar los 50 GB de Storage. Se accede con usuario y contraseña o biometría.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mi-digi",
+      "fecha": "2026-12-14",
+      "criticidad": "media",
+      "sinonimos": [
+        "mi digi",
+        "app",
+        "autogestion",
+        "facturas",
+        "consumos",
+        "bloquear",
+        "storage"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "PRO-34",
+      "bloque": "Producto",
+      "subbloque": "Móvil",
+      "pregunta": "¿Qué es VoLTE y VoWiFi?",
+      "corta": "Llamadas por 4G/5G y por WiFi",
+      "detalle": "VoLTE permite llamadas de voz por la red 4G/5G y VoWiFi por WiFi. No tienen coste adicional y se activan o desactivan en Mi DIGI o llamando al 1200.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados",
+      "fecha": "2026-12-14",
+      "criticidad": "baja",
+      "sinonimos": [
+        "volte",
+        "vowifi",
+        "llamadas",
+        "wifi",
+        "4g",
+        "5g"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "PRO-35",
+      "bloque": "Producto",
+      "subbloque": "Fibra",
+      "pregunta": "¿Qué entrega el instalador de fibra?",
+      "corta": "Parte técnico, guía, imán y cable",
+      "detalle": "El instalador deja el router instalado y entrega el parte técnico, una guía rápida de instalación, un imán con los usuarios y contraseñas del WiFi y un cable Ethernet.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/fibra",
+      "fecha": "2026-12-14",
+      "criticidad": "baja",
+      "sinonimos": [
+        "instalador",
+        "fibra",
+        "router",
+        "parte tecnico",
+        "cable",
+        "iman"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "PRO-36",
+      "bloque": "Producto",
+      "subbloque": "Fibra",
+      "pregunta": "¿Se puede usar un router distinto al de DIGI?",
+      "corta": "Sí, con claves PPPoE; no compatible con fijo",
+      "detalle": "Sí, sin coste adicional: llama al 1200 o al 919 120 120 para obtener las claves PPPoE. No es compatible con el servicio de telefonía fija, salvo el ZTE 6705 en modo puente.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/fibra",
+      "fecha": "2026-12-14",
+      "criticidad": "baja",
+      "sinonimos": [
+        "router",
+        "propio",
+        "pppoe",
+        "fijo",
+        "zte"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "PRO-37",
+      "bloque": "Producto",
+      "subbloque": "Móvil",
+      "pregunta": "¿Qué es el 5G y qué diferencia hay con el 4G?",
+      "corta": "Más velocidad y menos latencia",
+      "detalle": "El 5G es automático y gratuito para todos los clientes de móvil. Ofrece hasta 10 veces más velocidad y 5 veces menos latencia que el 4G, con la cobertura 5G de Movistar.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/mis-servicios-contratados",
+      "fecha": "2026-12-14",
+      "criticidad": "baja",
+      "sinonimos": [
+        "5g",
+        "4g",
+        "velocidad",
+        "latencia",
+        "cobertura"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
       "id": "ROA-01",
       "bloque": "Roaming",
       "subbloque": "General",
@@ -1253,6 +1581,66 @@ window.PREGUNTAS = {
         "datos",
         "llamadas",
         "sms"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "ROA-03",
+      "bloque": "Roaming",
+      "subbloque": "General",
+      "pregunta": "¿En qué países funciona el roaming?",
+      "corta": "UE como en casa y más países; consultar",
+      "detalle": "Dentro de la UE puedes llamar y navegar como en España sin coste extra. Hay más países y zonas disponibles: consulta la lista actualizada en la web de tarifas de roaming.",
+      "fuente": "https://www.digimobil.es/tarifas/roaming",
+      "fecha": "2026-12-14",
+      "criticidad": "alta",
+      "sinonimos": [
+        "roaming",
+        "paises",
+        "ue",
+        "europa",
+        "extranjero",
+        "zonas"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "ROA-04",
+      "bloque": "Roaming",
+      "subbloque": "General",
+      "pregunta": "¿Qué es la política de uso razonable del roaming?",
+      "corta": "Uso normal; si hay abuso, recargos",
+      "detalle": "Se considera uso abusivo si en los últimos 4 meses consumes más datos en el extranjero que en España o pasas más días fuera que en España, o si se usan varias SIM de forma secuencial o se revenden. DIGI avisa por SMS 15 días antes de aplicar recargos; al cesar el abuso, vuelve la tarifa normal.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/roaming",
+      "fecha": "2026-12-14",
+      "criticidad": "alta",
+      "sinonimos": [
+        "roaming",
+        "uso razonable",
+        "abusivo",
+        "recargo",
+        "ue"
+      ],
+      "activo": true,
+      "nota": ""
+    },
+    {
+      "id": "ROA-05",
+      "bloque": "Roaming",
+      "subbloque": "General",
+      "pregunta": "¿Puedo utilizar 5G en el extranjero?",
+      "corta": "Sí, en los países con 5G de DIGI",
+      "detalle": "Sí. El 5G está disponible en el extranjero en los países con cobertura 5G de DIGI, entre ellos Portugal, Francia, Estados Unidos, Rumanía, Irlanda, Noruega, Suiza o México. Consulta la lista completa en la web de roaming.",
+      "fuente": "https://www.digimobil.es/preguntas-frecuentes/roaming",
+      "fecha": "2026-12-14",
+      "criticidad": "baja",
+      "sinonimos": [
+        "5g",
+        "roaming",
+        "extranjero",
+        "paises"
       ],
       "activo": true,
       "nota": ""
