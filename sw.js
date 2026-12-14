@@ -1,5 +1,5 @@
 /* Service worker: app offline.
-   Si publicas cambios de cÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³digo, sube el nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âºmero de VERSION para forzar la actualizaciÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³n. */
+   Si publicas cambios de cÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³digo, sube el nÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âºmero de VERSION para forzar la actualizaciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n. */
 const VERSION = 'guia-dealer-v1.3';
 const SHELL = [
   './',
@@ -35,10 +35,11 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // El contenido se pide primero a la red para que las actualizaciones lleguen.
+  // El contenido se pide primero a la red, saltando la cache HTTP, para que
+  // las actualizaciones lleguen aunque el CDN tarde en propagar.
   if (url.pathname.endsWith('/datos/preguntas.js') || url.pathname.endsWith('/datos/preguntas.json')) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'reload' })
         .then((res) => {
           const copia = res.clone();
           caches.open(VERSION).then((c) => c.put(req, copia));
@@ -49,7 +50,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // NavegaciÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³n: si no hay red, sirve la app guardada.
+  // NavegaciÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â³n: si no hay red, sirve la app guardada.
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).catch(() => caches.match('index.html'))
@@ -57,7 +58,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Resto: primero cachÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â© y, si no estÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡, red.
+  // Resto: primero cachÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â© y, si no estÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡, red.
   e.respondWith(
     caches.match(req).then((guardado) => guardado || fetch(req).then((res) => {
       const copia = res.clone();
